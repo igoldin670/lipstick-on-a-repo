@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lipstick on a Repo"
+  short_description: "Make a working repo easy to understand"
+  default_prompt: "Use $lipstick-on-a-repo to polish this repository for a first-time reader."
