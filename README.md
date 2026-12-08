@@ -2,43 +2,76 @@
 
 ![Illustration of a lipstick tube beside a project README](assets/cover.png)
 
-A skill for making a finished project easier to understand on GitHub. Give readers a short introduction, one good visual, and a clear path to the demo, code, or results.
+A skill for making your GitHub project easier to understand. It helps a first-time reader see what you built, find a demo or result, and get to the code or evidence behind it. Use it on a portfolio project, an open-source tool, or a paper reproduction.
+
+[See the before and after](#lost-in-the-middle-before-and-after) · [Install](#install) · [Copy a prompt](#prompts-to-try)
+
+## Lost in the Middle before and after
+
+I built this skill from the documentation pass on my **Lost in the Middle** reproduction. I wanted someone opening the repo to understand the research question and see one real result before reading the full experiment history.
+
+[![Side-by-side README excerpts. Before, the opening leads with the research question and a list of findings. After, it adds a study link, a highlighted result, and a diagram of the three answer positions.](assets/lost-in-the-middle-before-after.png)](assets/lost-in-the-middle-before-after.png)
+
+*Rendered excerpts from two commits in the same repository. Open the image to zoom in.*
+
+| Part of the README | What changed and why |
+| --- | --- |
+| Opening | The first paragraph puts the question, model, and laptop in one place, with a direct link to the study PDF. |
+| Main finding | A result that was first in a list now gets its own paragraph and a diagram. Readers can see which part of the prompt moved and how the answer changed. |
+| Evidence | The highlighted result links directly to the three saved responses. The PDF gives readers a single place to find the original paper's result, the local setup, and the limits of the comparison. |
+
+In the selected test, each prompt was exactly **7,818 tokens**. Qwen answered “Lady Gaga” with the evidence at the start or end. With the evidence in the middle, it said the information was missing. I chose that question after an earlier failure, so the example documents one case. The study reports the other questions as well.
+
+[Before README](https://github.com/igoldin670/lost-in-the-middle/blob/6fb2703e3d7de1d27f42f9bb5a540f251602b5a8/README.md) · [After README](https://github.com/igoldin670/lost-in-the-middle/blob/956f7a652dfcead52631a2b8a063b412f721d9e4/README.md) · [Study PDF](https://github.com/igoldin670/lost-in-the-middle/blob/956f7a652dfcead52631a2b8a063b412f721d9e4/docs/Lost_in_the_Middle_Laptop_Study.pdf) · [Raw responses](https://github.com/igoldin670/lost-in-the-middle/blob/956f7a652dfcead52631a2b8a063b412f721d9e4/results/wikipedia-halftime-positions.jsonl)
+
+## How it works
+
+1. **Read the project.** Start with the existing README, the command people actually run, and whatever the repo has to show. That might be a working demo, an example output, or a saved experiment.
+2. **Give the reader a route through it.** Open with the project's purpose and put the best example near the top. Keep the shortest verified setup easy to find.
+3. **Pick a visual that answers a question.** A screenshot shows how an app works. A diagram can explain what moves through a pipeline. A chart can show how a result changes across conditions. Choose the one that helps readers understand your project.
+4. **Verify what the README promises.** Check links and asset paths, try the quick start when the environment supports it, and trace numbers back to their data. For a small experiment, explain which cases were tested and how they were scored.
+
+For a paper reproduction, you can also ask for a study in `docs/`. It explains the original result, how your setup differs, what you observed, and where someone can inspect or repeat the run.
 
 ## Install
 
-**Codex** with a version of the [GitHub CLI that supports `gh skill install`](https://cli.github.com/manual/gh_skill_install):
+**Codex** with a version of the [GitHub CLI that supports `gh skill install`](https://cli.github.com/manual/gh_skill_install).
 
 ```sh
 gh skill install igoldin670/lipstick-on-a-repo lipstick-on-a-repo --agent codex --scope user
 ```
 
-Open the project in Codex and start a new chat. Try:
-
-> Use $lipstick-on-a-repo to polish this README for someone seeing the project for the first time.
+Open the project you want to work on and start a new Codex chat. Pick one of the prompts below. For a repo-specific install, run the same command from that repo with `--scope project`.
 
 <details>
 <summary>Claude Code and manual setup</summary>
 
-For Claude Code:
+For Claude Code, use:
 
 ```sh
 gh skill install igoldin670/lipstick-on-a-repo lipstick-on-a-repo --agent claude-code --scope user
 ```
 
-Then run `/lipstick-on-a-repo` in the project. For manual setup, copy the [skill directory](skills/lipstick-on-a-repo/) into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code.
+Open the project and run `/lipstick-on-a-repo`, optionally followed by what you want it to focus on.
+
+For manual setup, copy the [skill directory](skills/lipstick-on-a-repo/) into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The install consists of the skill instructions and agent metadata.
 
 </details>
 
-## See it in use
+## Prompts to try
 
-I built this skill from the documentation pass on my **Lost in the Middle** reproduction. The README shows one example from a 7,818-token laptop run. The model found Lady Gaga when the relevant passage was near either end of the prompt. With the passage in the middle, it said the information was missing. That's one selected example. The full study covers the other questions and explains how the local setup differs from the original paper.
+**For a portfolio README**
 
-[Project README](https://github.com/igoldin670/lost-in-the-middle) · [Study PDF](https://github.com/igoldin670/lost-in-the-middle/blob/main/docs/Lost_in_the_Middle_Laptop_Study.pdf) · [Raw responses](https://github.com/igoldin670/lost-in-the-middle/blob/main/results/wikipedia-halftime-positions.jsonl)
+> Use $lipstick-on-a-repo to revise this README for someone reviewing my portfolio. Show one example of the project working and make the quickest way to try it easy to find.
 
-## What you can ask for
+**For a repo that already has good docs**
 
-- **A README pass.** Surface the project's purpose, best example, and verified quick start.
-- **A visual.** Show the actual app, a workflow worth explaining, or results worth comparing.
-- **A research study.** Write up the original finding, local method, results, and limitations, with links to the evidence.
+> Use $lipstick-on-a-repo to improve the opening of this README. Reuse an existing screenshot or diagram if it helps explain what the project does.
+
+**For a paper recreation**
+
+> Use $lipstick-on-a-repo to summarize my results in the README and write a short study in `docs/`. Explain what the paper found, what I tested locally, and what the local results support. Link the raw outputs and commands.
+
+If your project has a specific audience, say who it is and what you want them to notice first. Review the diff for claims about results or setup that you can verify against the project.
 
 [Read the skill](skills/lipstick-on-a-repo/SKILL.md) · [MIT License](LICENSE)
