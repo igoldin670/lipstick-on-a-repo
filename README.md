@@ -28,7 +28,7 @@ In the selected test, each prompt was exactly **7,818 tokens**. Qwen answered �
 
 1. **Read the project.** Start with the existing README, the command people actually run, and whatever the repo has to show. That might be a working demo, an example output, or a saved experiment.
 2. **Give the reader a route through it.** Open with the project's purpose and put the best example near the top. Keep the shortest verified setup easy to find.
-3. **Pick a visual that answers a question.** A screenshot shows how an app works. A diagram can explain what moves through a pipeline. A chart can show how a result changes across conditions. Choose the one that helps readers understand your project.
+3. **Give the project a recognizable cover.** For a visual refresh, a short banner can introduce the project at a glance. Use a screenshot, diagram, or chart near the finding it helps explain. [This repo’s cover](assets/cover.png) · [Qwen’s schematic banner](https://github.com/igoldin670/qwen-weight-editing/tree/manual-loop-edit-v2#readme)
 4. **Verify what the README promises.** Check links and asset paths, try the quick start when the environment supports it, and trace numbers back to their data. For a small experiment, explain which cases were tested and how they were scored.
 
 For a paper reproduction, you can also ask for a study in `docs/`. It explains the original result, how your setup differs, what you observed, and where someone can inspect or repeat the run.

@@ -16,7 +16,8 @@ Help a new reader understand what the project does, see what it produced, and fi
 ## Make the README easy to skim
 
 - Open with the project name and a plain-language sentence about what it does. Put the most useful result or demonstration and its link near the top. Keep the shortest verified setup or usage path easy to find.
-- Give the opening visual the same job as the opening text. Show the actual user action, the key step in a workflow, or what changed in an experiment. Reuse a good existing asset. Use descriptive alt text and keep important information in the surrounding text too.
+- For a visual polish pass, create or reuse a wide, short header image near the title. Pair the project name with a project-specific illustration, schematic, or screenshot and keep small text to a minimum. Save it with the repo, use descriptive alt text, and keep the Markdown heading and introduction readable on their own.
+- Make the first example visual support the opening claim. Show the actual user action, the key step in a workflow, or what changed in an experiment. Keep evidence and its context easy to find in the surrounding text.
 - For a selected research example, say why it is shown and put the wider result and its limits nearby when available. Tie numerical claims to evidence. For charts, show units, conditions, and sample size where applicable. Check baselines and denominators before comparing results.
 
 ## Document a reproduction when requested
