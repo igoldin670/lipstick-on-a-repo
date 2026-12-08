@@ -11,13 +11,13 @@ Help a new reader understand what the project does, see what it produced, and fi
 
 - Identify the intended reader from the request and repo. For a portfolio, assume a reviewer will skim the README before deciding what to open.
 - Read the existing README, working entry points, and relevant outputs. Confirm claims against code, runnable examples, saved results, or the source paper. Keep useful setup instructions, credits, and warnings.
-- Find the strongest artifact to show. If the repo has only a demo, show the demo and label sample data. For work in progress, state what currently runs and what remains pending.
+- Choose one example a reader can retell, such as a user action and its output or a matched comparison and its outcome. Label sample data and unfinished work. For reproductions and adaptations, say what came from the source and what the project author implemented, tested, or learned.
 
 ## Make the README easy to skim
 
 - Open with the project name and a plain-language sentence about what it does. Put the most useful result or demonstration and its link near the top. Keep the shortest verified setup or usage path easy to find.
-- Show a real screenshot for an interface, a small diagram for a workflow, or a chart for a result. Reuse a good existing asset. Add a new visual only when it helps readers understand the project. Use descriptive alt text and keep important information in the surrounding text too.
-- Tie numerical claims to evidence. For charts, show units, conditions, and sample size where applicable. For a comparison, check the baselines and denominators. Mark a selected example, synthetic data, or a small pilot clearly.
+- Give the opening visual the same job as the opening text. Show the actual user action, the key step in a workflow, or what changed in an experiment. Reuse a good existing asset. Use descriptive alt text and keep important information in the surrounding text too.
+- For a selected research example, say why it is shown and put the wider result and its limits nearby when available. Tie numerical claims to evidence. For charts, show units, conditions, and sample size where applicable. Check baselines and denominators before comparing results.
 
 ## Document a reproduction when requested
 
